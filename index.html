@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Olympus FIT - Oficial</title>
+  <style>
+    /* --- ESTILOS GENERALES --- */
+    body {
+      margin: 0; padding: 0;
+      background: #1f1f1f;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%; max-width: 1400px;
+      margin: 40px auto;
+      background: #2b2b2b;
+      padding: 20px;
+      border-radius: 30px;
+      border: 3px solid #fff;
+      min-height: 80vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* --- NAVBAR --- */
+    nav {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 15px; padding: 20px;
+      background: #1f1f1f;
+      border-radius: 50px; border: 2px solid #fff;
+      margin-bottom: 30px;
+      position: relative; z-index: 10;
+    }
+
+    nav button {
+      padding: 10px 25px;
+      border-radius: 40px; border: 2px solid #fff;
+      background: transparent; color: #fff;
+      font-size: 16px; cursor: pointer; transition: 0.3s;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    nav button:hover { background: #ffffff33; }
+    
+    nav button.activo {
+      background: #fff; color: #000; font-weight: bold;
+    }
+
+    /* Carrito flotante */
+    .carrito-float {
+      position: absolute; top: 25px; right: 40px;
+      background: #fff; color: #000;
+      padding: 10px 20px; border-radius: 30px;
+      cursor: pointer; font-weight: bold; z-index: 100;
+      transition: transform 0.2s;
+    }
+
+    /* --- SECCIONES --- */
+    .seccion-contenido { display: none; animation: fadeIn 0.5s; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* --- HERO --- */
+    .hero {
+      width: 100%; border-radius: 20px; overflow: hidden;
+      border: 2px solid #fff; position: relative; text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero img { width: 100%; display: block; opacity: 0.6; min-height: 300px; object-fit: cover;}
+    .hero-logo {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem; font-weight: bold;
+      text-transform: uppercase; letter-spacing: 5px;
+      text-shadow: 2px 2px 10px #000;
+    }
+
+    /* --- SOBRE NOSOTROS --- */
+    .about-split {
+      display: flex; flex-wrap: wrap; gap: 40px; align-items: center;
+      margin-top: 20px; padding: 0 20px;
+    }
+    .about-text { flex: 1; min-width: 300px; text-align: justify; font-size: 1.05rem; color: #ddd; }
+    .about-text h2 { color: #fff; font-size: 2rem; border-bottom: 2px solid #4caf50; display: inline-block; margin-bottom: 20px; }
+    .about-img { flex: 1; min-width: 300px; }
+    .about-img img { width: 100%; border-radius: 20px; border: 2px solid #555; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+    .slogan-final { font-weight: bold; text-align: center; font-size: 1.2rem; color: #4caf50; margin-top: 20px; letter-spacing: 2px; }
+
+    /* --- CONTACTO --- */
+    #contacto {
+      background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1579758784711-f111d4d054d5?q=80&w=1500&auto=format&fit=crop'); 
+      background-size: cover; background-position: center;
+      padding: 40px; border-radius: 20px; min-height: 600px; color: #fff;
+    }
+    .contact-grid { display: flex; flex-wrap: wrap; gap: 50px; }
+    .contact-left { flex: 1; min-width: 300px; }
+    .contact-left h2 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 3px; margin-top: 0; }
+    .contact-img-box { width: 100%; max-width: 400px; border: 2px solid #333; margin-top: 20px; }
+    .contact-img-box img { width: 100%; display: block; filter: grayscale(40%); }
+    .contact-right { flex: 1; min-width: 300px; }
+    .contact-header-box { background: rgba(255,255,255,0.1); padding: 10px 20px; margin-bottom: 15px; text-transform: uppercase; font-weight: bold; border-left: 4px solid #fff; }
+    .contact-email { font-size: 1.2rem; font-weight: bold; margin-bottom: 30px; display: block; text-decoration: none; color: #fff; }
+    .social-icons { display: flex; gap: 15px; margin-bottom: 40px; }
+    .social-btn { width: 45px; height: 45px; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-weight: bold; font-size: 1.2rem; text-decoration: none; transition: 0.3s; }
+    .social-btn:hover { background: #ccc; transform: translateY(-3px); }
+    .form-box { background: rgba(0,0,0,0.6); padding: 20px; border: 1px solid #555; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 0.8rem; color: #aaa; margin-bottom: 5px; text-transform: uppercase; }
+    .form-input { width: 100%; padding: 10px; background: transparent; border: 2px solid #fff; color: #fff; font-family: inherit; box-sizing: border-box; }
+    .btn-enviar { width: 100%; padding: 12px; background: #fff; color: #000; font-weight: bold; text-transform: uppercase; border: none; cursor: pointer; margin-top: 10px; }
+    .btn-enviar:hover { background: #4caf50; color: #fff; }
+
+    /* --- PRODUCTOS --- */
+    .grid-productos { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    .card { width: 300px; background: #f4f4f4; color: #000; padding: 15px; border-radius: 15px; text-align: center; border: 1px solid #ddd; position: relative; }
+    .card img { width: 100%; border-radius: 10px; height: 300px; object-fit: cover; } 
+    .sale-badge { position: absolute; top: 25px; left: 25px; background: #fff; color: #000; padding: 5px 15px; border-radius: 20px; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    .precio-viejo { text-decoration: line-through; color: #aaa; font-size: 0.9rem; }
+    .precio-nuevo { font-weight: bold; font-size: 1.2rem; color: #000; }
+    .btn-compra { width: 100%; padding: 12px; background: #333; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+    .btn-compra:hover { background: #000; }
+    
+    /* --- BOTONES DE TALLAS --- */
+    .tallas-box { 
+        display: flex; justify-content: center; gap: 10px; margin: 15px 0; 
+        border-top: 1px solid #ccc; padding-top: 15px;
+    }
+    .tallas-box button {
+        padding: 5px 12px;
+        border: 2px solid #555;
+        background: white;
+        color: #333;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 0.85rem;
+    }
+    .tallas-box button:hover {
+        background: #eee;
+    }
+    .tallas-box button.selected {
+        background: #333;
+        color: white;
+        border-color: #000;
+    }
+
+    /* --- MAPA DE SUCURSALES --- */
+    #mapa-contenedor {
+      position: relative; 
+      width: 100%; 
+      height: 600px; 
+      background-color: #2c2c2c; 
+      border-radius: 20px; 
+      margin-bottom: 20px; 
+      overflow: hidden;
+    }
+
+    /* Imagen del mapa de fondo: SVG DE WIKIPEDIA */
+    #mapa-fondo {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        opacity: 0.9; 
+        z-index: 10;
+        filter: none; 
+    }
+
+    /* Contenedor para los pines que estará encima del mapa */
+    #mapa-pines {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 20;
+    }
+
+    /* PINES */
+    .pin {
+      position: absolute; 
+      width: 20px; height: 20px;
+      background: #ff0000; 
+      border: 2px solid #fff; 
+      border-radius: 50%;
+      cursor: pointer; 
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+      z-index: 30;
+    }
+    .pin:hover { transform: translate(-50%, -50%) scale(1.5); background: #ff5555; }
+
+    .pin::after {
+      content: attr(data-label);
+      position: absolute;
+      top: -30px; left: 50%; transform: translateX(-50%);
+      background: white; color: black; padding: 2px 8px;
+      border-radius: 4px; font-size: 12px; font-weight: bold;
+      display: none; white-space: nowrap;
+    }
+    .pin:hover::after { display: block; }
+    
+    #info-panel { 
+      background: #222; padding: 20px; border-radius: 15px; border: 1px solid #555; 
+      display: none; 
+      position: relative; 
+      z-index: 25;
+    }
+    .dato-row { display: flex; justify-content: space-between; border-bottom: 1px solid #444; padding: 10px 0; }
+
+    /* Estilo para el carrito */
+    #lista-carrito {
+        list-style: none; padding: 0;
+        max-width: 600px; margin: 20px auto;
+    }
+    .item-carrito {
+        display: flex; justify-content: space-between; align-items: center;
+        background: #3a3a3a; padding: 15px; border-radius: 10px; margin-bottom: 10px;
+        border-left: 5px solid #4caf50;
+    }
+    .item-carrito small { color: #ccc; }
+    .item-carrito .btn-eliminar {
+        background: red; color: white; border: none; border-radius: 50%;
+        width: 30px; height: 30px; font-weight: bold; cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="carrito-float" onclick="navegar('seccion-carrito')">
+    🛒 <span id="contador-carrito">0</span>
+  </div>
+
+  <nav id="main-nav">
+    <button onclick="navegar('inicio')" class="activo">Inicio</button>
+    <button onclick="navegar('hombre')">Hombre</button>
+    <button onclick="navegar('mujer')">Mujer</button>
+    <button onclick="navegar('mapa')">Sucursales</button>
+    <button onclick="navegar('contacto')">Contáctanos</button> 
+    <button onclick="navegar('seccion-carrito')" style="border-color:#ffd700; color:#ffd700;">Carrito</button>
+  </nav>
+
+  <div id="inicio" class="seccion-contenido" style="display: block;">
+    <div class="hero">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" alt="Gym Background">
+      <div class="hero-logo">THE OLYMPUS FIT</div>
+    </div>
+    <div class="about-split">
+      <div class="about-text">
+        <h2>Sobre Nosotros</h2>
+        <p>The Olympus FIT es una marca de ropa deportiva y accesorios 100% mexicana, la cual brinda ropa cómoda, funcional, y siempre brindando un gran estilo y claro buscamos tener cortes perfectos en nuestras prendas para brindar un gran fit.</p>
+        <p>The Olympus FIT fue pensado para ofrecer prendas lo mas funcionales posibles y claro lo mas cómodas posibles, brindamos la mejor calidad en prendas y como siempre buscamos fomentar el crecimiento personal y la actividad física.</p>
+        <p class="slogan-final">- BE PART OF THE OLYMPUS FIT -</p>
+      </div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1470&auto=format&fit=crop" alt="Lifestyle">
+      </div>
+    </div>
+  </div>
+
+  <div id="hombre" class="seccion-contenido">
+    <h2 style="text-align:center;">HOMBRE</h2>
+    <div class="grid-productos">
+      <div class="card" data-product-id="joggers">
+        <img src="https://theolimpo.mx/wp-content/uploads/2024/03/JOGGERS-GRISES-2.png" alt="The Olympus FIT Joggers Grises">
+        <h3>THE OLYMPUS FIT JOGGERS</h3>
+        <p class="precio-nuevo">$899.00</p>
+        <div class="tallas-box">
+          <button onclick="selectTalla('joggers', 'S')">S</button>
+          <button onclick="selectTalla('joggers', 'M')">M</button>
+          <button onclick="selectTalla('joggers', 'L')" class="selected">L</button>
+        </div>
+        <button class="btn-compra" onclick="agregarAlCarrito('The Olympus FIT Joggers', 899, 'joggers')">Añadir al carrito</button>
+      </div>
+      
+      <div class="card" data-product-id="hoodie">
+        <img src="https://theolimpo.mx/wp-content/uploads/2024/03/HOODIE-NEGRA-1-1.png" alt="The Olympus FIT Hoodie Negra">
+        <h3>THE OLYMPUS FIT HOODIE</h3>
+        <p class="precio-nuevo">$1,299.00</p>
+        <div class="tallas-box">
+          <button onclick="selectTalla('hoodie', 'S')">S</button>
+          <button onclick="selectTalla('hoodie', 'M')" class="selected">M</button>
+          <button onclick="selectTalla('hoodie', 'L')">L</button>
+        </div>
+        <button class="btn-compra" onclick="agregarAlCarrito('The Olympus FIT Hoodie', 1299, 'hoodie')">Añadir al carrito</button>
+      </div>
+
+      <div class="card" data-product-id="tshirt">
+        <img src="https://theolimpo.mx/wp-content/uploads/2024/03/T-SHIRT-BLANCA-2.png" alt="T Shirt Blanca">
+        <h3>T SHIRT BLANCA</h3>
+        <p class="precio-nuevo">$499.00</p>
+        <div class="tallas-box">
+          <button onclick="selectTalla('tshirt', 'S')">S</button>
+          <button onclick="selectTalla('tshirt', 'M')">M</button>
+          <button onclick="selectTalla('tshirt', 'L')" class="selected">L</button>
+        </div>
+        <button class="btn-compra" onclick="agregarAlCarrito('T SHIRT', 499, 'tshirt')">Añadir al carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mujer" class="seccion-contenido">
+    <h2 style="text-align:center;">MUJER</h2>
+    <div class="grid-productos">
+      <div class="card" data-product-id="leggings">
+        <div class="sale-badge">Sale!</div>
+        <img src="https://theolimpo.mx/wp-content/uploads/2024/03/LEGGINGS-AZULES-5.png" alt="LEGGINGS">
+        <h3>LEGGINGS</h3>
+        <p><span class="precio-viejo">$1,199.00</span> <span class="precio-nuevo">$899.00</span></p>
+        <div class="tallas-box">
+          <button onclick="selectTalla('leggings', 'S')" class="selected">S</button>
+          <button onclick="selectTalla('leggings', 'M')">M</button>
+          <button onclick="selectTalla('leggings', 'L')">L</button>
+        </div>
+        <button class="btn-compra" onclick="agregarAlCarrito('LEGGINGS', 899, 'leggings')">Añadir al carrito</button>
+      </div>
+      
+      <div class="card">
+        <div class="sale-badge">Sale!</div>
+        <img src="https://theolimpo.mx/wp-content/uploads/2024/06/HB37.png" alt="Lifting Straps">
+        <h3>Lifting Straps</h3>
+        <p><span class="precio-viejo">$299.00</span> <span class="precio-nuevo">$245.00</span></p>
+        <button class="btn-compra" onclick="agregarAlCarrito('Lifting Straps', 245)">Añadir al carrito</button>
+      </div>
+
+      <div class="card" data-product-id="top">
+        <div class="sale-badge">Sale!</div>
+        <img src="https://theolimpo.mx/wp-content/uploads/2024/03/TOP-AZUL-3.png" alt="TOP">
+        <h3>TOP</h3>
+        <p><span class="precio-viejo">$899.00</span> <span class="precio-nuevo">$599.00</span></p>
+        <div class="tallas-box">
+          <button onclick="selectTalla('top', 'S')">S</button>
+          <button onclick="selectTalla('top', 'M')" class="selected">M</button>
+          <button onclick="selectTalla('top', 'L')">L</button>
+        </div>
+        <button class="btn-compra" onclick="agregarAlCarrito('TOP', 599, 'top')">Añadir al carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapa" class="seccion-contenido">
+    <h2 style="text-align:center;">Nuestras Sucursales</h2>
+    <p style="text-align:center; color:#aaa;">Haz clic en un punto para ver la dirección y horario de atención.</p>
+    
+    <div id="mapa-contenedor">
+      <img id="mapa-fondo" 
+           src="https://upload.wikimedia.org/wikipedia/commons/2/23/Mexico_Map.svg"
+           alt="Mapa de México">
+
+      <div id="mapa-pines">
+        <div class="pin" style="top: 35%; left: 48%;" data-label="Monterrey" onclick="mostrarInfoMapa(0)"></div>
+        <div class="pin" style="top: 60%; left: 82%;" data-label="Mérida" onclick="mostrarInfoMapa(1)"></div>
+        <div class="pin" style="top: 70%; left: 58%;" data-label="CDMX" onclick="mostrarInfoMapa(2)"></div>
+      </div>
+    </div>
+
+    <div id="info-panel">
+      <h3 id="info-titulo" style="color:#4caf50; margin-top:0; font-size: 1.8rem;">-</h3>
+      
+      <div class="dato-row">
+        <span style="color:#aaa;">Dirección:</span> 
+        <b id="dato-direccion" style="text-align:right; max-width: 60%;">Selecciona una sucursal...</b>
+      </div>
+      <div class="dato-row">
+        <span style="color:#aaa;">Horario:</span> 
+        <b id="dato-horario" style="color:#ffd700;">-</b>
+      </div>
+    </div>
+  </div>
+
+  <div id="contacto" class="seccion-contenido">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2>Contáctanos</h2>
+        <div class="contact-img-box">
+          <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?q=80&w=1470&auto=format&fit=crop" alt="The Olympus FIT Hoodie">
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-header-box">Nos gusta saber de ti</div>
+        <div style="margin-bottom:20px;">
+          <span style="color:#aaa; text-transform: uppercase; font-size:0.8rem;">Correo</span>
+          <a href="mailto:ventas@theolympusfit.mx" class="contact-email">VENTAS@THEOLYMPUSFIT.MX</a>
+        </div>
+        <div style="margin-bottom:20px;">
+          <span style="color:#aaa; text-transform: uppercase; font-size:0.8rem; display:block; margin-bottom:5px;">Redes Sociales</span>
+          <div class="social-icons">
+            <a href="#" class="social-btn">IG</a><a href="#" class="social-btn">TK</a><a href="#" class="social-btn">@</a>
+          </div>
+        </div>
+        <div class="contact-header-box">Envíanos un mensaje</div>
+        <div class="form-box">
+          <form onsubmit="enviarMensaje(event)">
+            <div class="form-group"><label>Tu Correo</label><input type="email" class="form-input" required></div>
+            <div class="form-group"><label>Mensaje</label><textarea class="form-input" rows="3"></textarea></div>
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="seccion-carrito" class="seccion-contenido">
+    <h2 style="text-align:center;">Tu Carrito</h2>
+    <div id="mensaje-vacio" style="text-align:center; color:#aaa; margin-top:50px;">Tu carrito está vacío.</div>
+    <ul id="lista-carrito"></ul>
+    <div id="resumen-total" style="text-align:center; margin-top:30px; display:none;">
+      <h3>Total: <span id="precio-total" style="color:#4caf50;">$0</span></h3>
+      <button style="background:#4caf50; color:white; padding:15px 40px; border:none; font-size:1.2rem; border-radius:10px; cursor:pointer;">Pagar</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /*
+  ****************************************
+  LOGICA JS DE LA TIENDA
+  ****************************************
+  */
+  
+  let carrito = [];
+  
+  // Objeto para rastrear la talla seleccionada por producto
+  const tallasSeleccionadas = {
+      'joggers': 'L',
+      'hoodie': 'M',
+      'tshirt': 'L',
+      'leggings': 'S',
+      'top': 'M'
+  };
+
+  function selectTalla(productId, talla) {
+      // 1. Deselecciona todos los botones en esa tarjeta
+      const card = document.querySelector(`.card[data-product-id="${productId}"]`);
+      if (card) {
+          card.querySelectorAll('.tallas-box button').forEach(btn => {
+              btn.classList.remove('selected');
+          });
+      
+          // 2. Selecciona el botón clicado y actualiza el rastreador
+          const selectedButton = card.querySelector(`button[onclick="selectTalla('${productId}', '${talla}')"]`);
+          if (selectedButton) {
+              selectedButton.classList.add('selected');
+              tallasSeleccionadas[productId] = talla; // Guarda la selección
+          }
+      }
+  }
+
+  function agregarAlCarrito(nombre, precio, productId) { 
+      let talla = null;
+      let nombreConTalla = nombre;
+
+      // Si el producto tiene ID (es decir, usa tallas)
+      if (productId) {
+          talla = tallasSeleccionadas[productId];
+          nombreConTalla = `${nombre} (Talla: ${talla})`;
+      }
+
+      carrito.push({
+          nombre: nombreConTalla, 
+          precio: precio,
+          talla: talla // Almacenamos la talla para el futuro
+      });
+
+      actualizarContador(); 
+      alert("¡"+nombreConTalla+" añadido al carrito!"); 
+  }
+
+  function actualizarContador() { document.getElementById('contador-carrito').innerText = carrito.length; }
+
+  function renderizarCarrito() {
+    const l=document.getElementById('lista-carrito'), m=document.getElementById('mensaje-vacio'), r=document.getElementById('resumen-total'), t=document.getElementById('precio-total');
+    l.innerHTML=''; 
+    if(carrito.length===0){ m.style.display='block'; r.style.display='none'; return; }
+    m.style.display='none'; r.style.display='block'; let tot=0;
+    carrito.forEach((p,i)=>{ 
+        tot+=p.precio; 
+        l.innerHTML+=`<li class='item-carrito'><div><strong>${p.nombre}</strong><br><small>$${p.precio}.00</small></div><button class='btn-eliminar' onclick='eliminarDelCarrito(${i})'>X</button></li>`; 
+    });
+    t.innerText="$"+tot+".00";
+  }
+
+  function eliminarDelCarrito(i) { carrito.splice(i,1); actualizarContador(); renderizarCarrito(); }
+
+  function navegar(id) { 
+    document.querySelectorAll('.seccion-contenido').forEach(d=>d.style.display='none'); 
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('activo')); 
+    document.querySelector('nav button[onclick="navegar(\'' + id + '\')"]').classList.add('activo');
+    document.getElementById(id).style.display='block'; 
+    if(id==='seccion-carrito') renderizarCarrito(); 
+  }
+
+  function enviarMensaje(e) { e.preventDefault(); alert("Mensaje enviado a VENTAS@THEOLYMPUSFIT.MX"); e.target.reset(); }
+
+  // Establecemos el inicio como activo al cargar
+  window.onload = function() {
+    navegar('inicio');
+    // Aseguramos que las tallas predeterminadas estén seleccionadas visualmente al inicio
+    Object.keys(tallasSeleccionadas).forEach(id => {
+        selectTalla(id, tallasSeleccionadas[id]);
+    });
+  }
+
+  /* DATA SUCURSALES (ACTUALIZADA) */
+  const dbSucursales = [
+    { 
+      nombre: "The Olympus FIT - MONTERREY", 
+      direccion: "Av. Lázaro Cárdenas 2400, Valle Oriente, 66260 San Pedro Garza García, N.L.", 
+      horario: "Lun - Dom: 11:00 AM - 9:00 PM"
+    },
+    { 
+      nombre: "The Olympus FIT - MÉRIDA", 
+      direccion: "Calle 24 S/N, Santa Gertrudis Copó, Cabo Norte, 97305 Mérida, Yuc.", 
+      horario: "Lun - Sab: 10:00 AM - 10:00 PM"
+    },
+    { 
+      nombre: "The Olympus FIT - CDMX", 
+      direccion: "Av. Presidente Masaryk 410, Polanco III Secc, Miguel Hidalgo, 11550 Ciudad de México.", 
+      horario: "Todos los días: 11:00 AM - 8:00 PM"
+    }
+  ];
+
+  function mostrarInfoMapa(index) {
+    const data = dbSucursales[index];
+    const panel = document.getElementById('info-panel');
+    
+    document.getElementById('info-titulo').innerText = data.nombre;
+    document.getElementById('dato-direccion').innerText = data.direccion;
+    document.getElementById('dato-horario').innerText = data.horario;
+
+    panel.style.display = 'block';
+  }
+</script>
+</body>
+</html>
